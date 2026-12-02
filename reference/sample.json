@@ -1,0 +1,25 @@
+{
+  "observation": 144682740,
+  "seed": 20261201,
+  "method": "ERM",
+  "rgb_sha256": {
+    "original": "69f6e901e8a213f39b099630c4b991bcf33059ca7ce26b667827ed4eefd5431f",
+    "same": "0b9ed8458d2bfab3f7c3cb1357b13545d8b921c1cb0f8234eeaf22e9f2f66cad",
+    "cross": "a12dd0d5c1f4ac7f852bc1c34191dfafef9cde2c22176e2f04cd1554474fc747",
+    "ai_water": "cc294ef1b4d22862b0eac9a28bc27a450b398077942afcadea5aeafddcb07925"
+  },
+  "predictions": {
+    "resnet50": {
+      "original": 14,
+      "same": 14,
+      "cross": 1,
+      "ai_water": 1
+    },
+    "eupe_vitt16": {
+      "original": 14,
+      "same": 14,
+      "cross": 6,
+      "ai_water": 12
+    }
+  }
+}

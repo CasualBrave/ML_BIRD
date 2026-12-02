@@ -1,0 +1,46 @@
+{
+    "frozen_time":  "2026-12-01T23:53:24.4450119+08:00",
+    "question":  "固定同一鳥身後，背景是否改變物種預測，以及哪些條件會放大差異",
+    "source":  "Taiwan iNaturalist research-grade observations, licensed individual photos, timestamp ceiling 2026-12-01",
+    "sampling":  {
+                     "max":  5000,
+                     "exclude_pilot":  true,
+                     "exclude_approximate_duplicates":  "64-bit pHash Hamming distance \u003c= 4",
+                     "species":  20,
+                     "one_photo_per_observation":  true,
+                     "min_independent_foregrounds_per_species":  2000
+                 },
+    "split_unit":  "connected observer and photographer credit identifiers",
+    "target_split_fractions":  [
+                                   0.6,
+                                   0.15,
+                                   0.1,
+                                   0.15
+                               ],
+    "primary_seed":  20261201,
+    "seeds":  [
+                  20261201,
+                  20261202,
+                  20261203
+              ],
+    "primary_estimand":  "paired same-species donor accuracy minus different-species donor accuracy, on the same foreground",
+    "secondary":  [
+                      "prediction flips",
+                      "foreground area and blur",
+                      "label pull toward background donor",
+                      "same background across species",
+                      "AI water, woodland, open",
+                      "gray foreground and independent background-only",
+                      "worst class by background condition"
+                  ],
+    "confidence_interval":  "1200 bootstrap replicates clustered by held-out observer; fixed donor and AI banks",
+    "mitigation_selection":  "highest mean across training seeds of validation score among GroupDRO, DFR, ShortcutProbe; score equals half group macro accuracy plus half worst-group accuracy",
+    "reference_controls":  [
+                               "original-only ERM",
+                               "matched mixed-background ERM"
+                           ],
+    "error_goal":  "strictly below 5 percent, assessed per tested environment",
+    "natural_scene_descriptive_filter":  "different image-derived environment, at least 75 observations and four species",
+    "ecology":  "four prespecified taxa, two typical foraging scenes, abstentions are errors",
+    "hardware":  "one GPU stage at a time, PyTorch 30 percent device-memory cap, small batches, fallback to CPU"
+}

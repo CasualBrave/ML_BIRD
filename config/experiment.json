@@ -1,0 +1,65 @@
+{
+  "input": {
+    "size": 256,
+    "rgb_resize": "full frame, bilinear",
+    "mask_resize": "nearest neighbour, binary",
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  },
+  "models": {
+    "resnet50": {
+      "architecture": "TorchVision ResNet-50, bottleneck stages [3, 4, 6, 3], global average pooling",
+      "features": 2048,
+      "backbone_parameters": 23508032,
+      "head_parameters": 40980,
+      "weights": "IMAGENET1K_V1",
+      "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
+      "sha256": "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a"
+    },
+    "eupe_vitt16": {
+      "architecture": "Meta EUPE ViT-Tiny/16, 12 transformer blocks, 3 attention heads, CLS embedding",
+      "features": 192,
+      "backbone_parameters": 5492160,
+      "head_parameters": 3860,
+      "code_url": "https://github.com/facebookresearch/EUPE.git",
+      "code_revision": "f6cdf04d82b97009941a27e9bed3ca17ac7e0366",
+      "url": "https://huggingface.co/facebook/EUPE-ViT-T/resolve/0a5999ada906be5c16e210f8fcdcf4dd39d40312/EUPE-ViT-T.pt",
+      "sha256": "b29b906339c9ae21d35a15602ef9d2fce9145828da9ad9cd797fac11ece60487"
+    }
+  },
+  "encoding": {
+    "batch_size": 12,
+    "gpu_memory_fraction": 0.3,
+    "embedding": "L2 normalize, store float16, then per-feature standardize with training-original mean and std"
+  },
+  "training": {
+    "views": ["original", "same", "cross"],
+    "methods": ["ERM", "MixedERM", "GroupDRO", "DFR", "ShortcutProbe"],
+    "epochs": 15,
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "lr": 0.0015,
+    "weight_decay": 0.01,
+    "mixed_view_weights": [0.5, 0.4, 0.1],
+    "per_group_in_batch": 4,
+    "dro_step": 0.01,
+    "dfr_repetitions": 3,
+    "dfr_l1": [0.0001, 0.001],
+    "dfr_lr": 0.045,
+    "dfr_lr_decay": 0.08,
+    "shortcut_rank": 8,
+    "shortcut_confident_fraction": 0.5,
+    "shortcut_projection_lr": 0.002,
+    "shortcut_reconstruction_weight": 0.1,
+    "shortcut_head_lr": 0.0005
+  },
+  "segmentation": {
+    "detector": "YOLO11s-seg COCO bird class 14",
+    "weights_sha256": "1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3",
+    "imgsz": 512, "detector_confidence": 0.35, "iou": 0.6, "max_det": 8,
+    "retina_masks": true, "accepted_detections": 1, "accepted_confidence": 0.55,
+    "accepted_image_fraction": [0.003, 0.85],
+    "alternate": "Another photo from the same observation, same YOLO rule",
+    "fallback": "TorchVision MaskRCNN_ResNet50_FPN_Weights.COCO_V1, min/max size 600/900, one bird at >=0.45, retained score >=0.75, binary mask >=0.5"
+  }
+}

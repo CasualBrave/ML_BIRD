@@ -1,0 +1,16 @@
+{
+ "tool": "OpenAI ImageGen",
+ "layout": "3 rows and 3 columns",
+ "rows": [
+  "Taiwan waterside and wetland",
+  "Taiwan woodland canopy and branches",
+  "Taiwan open ground and urban park"
+ ],
+ "purpose": "animal-free backgrounds for held-out interventions",
+ "pixel_size": [
+  1254,
+  1254
+ ],
+ "sha256": "742831052c2e7e2e14c9f05b8fc133323d6e0186a29d503b6eed38a7de92bbae",
+ "generative_calls": 1
+}

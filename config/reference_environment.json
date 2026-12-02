@@ -1,0 +1,33 @@
+{
+  "windows_python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "windows_host": "Windows-10-10.0.26200-SP0",
+  "windows_packages": {
+    "torch": "2.11.0",
+    "torchvision": "0.26.0+cpu",
+    "numpy": "1.25.2",
+    "Pillow": "11.0.0",
+    "opencv-python": "4.11.0.86",
+    "matplotlib": "3.10.3",
+    "requests": "2.32.3"
+  },
+  "feature_extraction": {
+    "counts": {
+      "cpu": 0,
+      "cuda": 230598,
+      "oom": 0
+    },
+    "torch": "2.12.0+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "peak_allocated_mib": 206.044921875
+  },
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "eupe_official_commit": "f6cdf04d82b97009941a27e9bed3ca17ac7e0366",
+  "eupe_sha256": "b29b906339c9ae21d35a15602ef9d2fce9145828da9ad9cd797fac11ece60487",
+  "resnet_weights": "torchvision ResNet50_Weights.IMAGENET1K_V1",
+  "yolo_sha256": "1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3"
+}

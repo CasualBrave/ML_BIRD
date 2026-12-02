@@ -1,0 +1,39 @@
+{
+  "files": {
+    "background_donors.json.gz": "2dd555d1cecd171e39e2add2f97b18793a30287598bc7b7ded4a1fa66a7b950a",
+    "dataset.json": "f3efe5632525ba87153ca3a5e53c347e51955723bf4b261940d12a421e2333e1",
+    "donor_review.json": "d7e3afc9ed6b55d61a0d8b3023c028a4fc2650b77dba7a0d6179a000e1ea0b6b",
+    "generated_atlas.json": "10446a5bed14c42de897637285137f4499bd0daf7ee5a277dc24e3a8e1fd6c41",
+    "generated_atlas.png": "742831052c2e7e2e14c9f05b8fc133323d6e0186a29d503b6eed38a7de92bbae",
+    "heads.zip": "66c8c9765c77cd5932ebca5da7465188345f42c8fb60d3e667741ddc5ab3a4a0",
+    "manifest.json.gz": "81a1563823d84d3d7bc98463329bd14c8530dd04a32b31972c2517b35f17739f",
+    "masks.npy.gz": "c5ba55e493615d95826e3c5e3d229659769fb5b6340443cb18d0f5f948564d43"
+  },
+  "restored": {
+    "manifest.json": "90ebda7dc5699f729a5aa3ff3541d8c50912b3b6c5102bb345037dbb825c583d",
+    "background_donors.json": "cc2ade9e8a5c73e6c320580330617ac9070461f3a7e1bac170f5a5f6b901b4fa",
+    "masks.npy": "80dd2e136bab8e322ae5a4b8c5de45a03f34c059223601604638c2cffb41cc18",
+    "images.npy": "807ef2a72244a365ed70f26c22e449bfd0e6817cf998af9f48d06243d13f915c",
+    "ai_bank.npy": "2fa48a09e4a18e6e204e8d9cf879eb108d19208ebeed119f842864c98cc4d7fd"
+  },
+  "active_background_pixels": "dde26ee98dcef3118dd7aae0e7c3a2501259719d649eda95868908d4364af846",
+  "active_backgrounds": 1069,
+  "head_grid": {
+    "models": [
+      "resnet50",
+      "eupe_vitt16"
+    ],
+    "seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "methods": [
+      "ERM",
+      "MixedERM",
+      "GroupDRO",
+      "DFR",
+      "ShortcutProbe"
+    ]
+  }
+}
