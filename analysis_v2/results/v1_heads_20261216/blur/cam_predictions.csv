@@ -1,0 +1,17 @@
+﻿model,seed,index,view,method,target,displayed_fp32,v1_fp16,peak
+resnet50,20261201,94,same,ERM,麻雀,麻雀,麻雀,0.20117892
+resnet50,20261201,94,same,GroupDRO,麻雀,麻雀,麻雀,0.35370532
+resnet50,20261201,94,cross,ERM,麻雀,麻雀,麻雀,0.30802274
+resnet50,20261201,94,cross,GroupDRO,麻雀,夜鷺,夜鷺,0.2515304
+resnet50,20261201,17,same,ERM,麻雀,麻雀,麻雀,0.17547587
+resnet50,20261201,17,same,GroupDRO,麻雀,麻雀,麻雀,0.43508685
+resnet50,20261201,17,cross,ERM,麻雀,黑冠麻鷺,黑冠麻鷺,0.23186943
+resnet50,20261201,17,cross,GroupDRO,麻雀,麻雀,麻雀,0.35036024
+eupe_vitt16,20261201,71,same,ERM,麻雀,麻雀,麻雀,0.008230388
+eupe_vitt16,20261201,71,same,GroupDRO,麻雀,麻雀,麻雀,0.007506743
+eupe_vitt16,20261201,71,cross,ERM,麻雀,麻雀,麻雀,0.010134973
+eupe_vitt16,20261201,71,cross,GroupDRO,麻雀,白頭翁,白頭翁,0.009830221
+eupe_vitt16,20261201,76,same,ERM,麻雀,麻雀,麻雀,0.07751766
+eupe_vitt16,20261201,76,same,GroupDRO,麻雀,麻雀,麻雀,0.07269752
+eupe_vitt16,20261201,76,cross,ERM,麻雀,金背鳩,金背鳩,0.07896667
+eupe_vitt16,20261201,76,cross,GroupDRO,麻雀,麻雀,麻雀,0.0601291

@@ -1,0 +1,42 @@
+﻿tag,index,bird,method,inputs,project_path,package_path,sha256
+S1,41617,黑冠麻鷺,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/S1.png,figures/S1.png,0f59a19ef458ce98aa33c69f6b4ce9f6ec7169a49f3cc1eaf0d0cb72d480ee9e
+S2,42838,黑冠麻鷺,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/S2.png,figures/S2.png,178128f64db0f9bba5cae641422c8ef1a3115c01f961d64e0b7129f10944e52b
+S3,176,麻雀,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/S3.png,figures/S3.png,56d250ad631d1a177120552d62d24b4fe3bbcb7314e8abeba16dc2355ea88e81
+S4,27597,野鴿,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/S4.png,figures/S4.png,0528fad90def46048aefb517c2c95235bb635de29eb533f355cf635da627a98f
+S5,33660,蒼鷺,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/S5.png,figures/S5.png,1e0754492a33ed917623a3b4f189523bde73a790bad52e5cea974914ac7c0587
+F1,176,麻雀,F,cross,analysis_v2/output/F_多類別熱圖/figures/F1.png,figures/F1.png,8d263371ffac484b3b984eac8f17db6405450c7a8e9602f13472010e7a881cfa
+E1,176,麻雀,pair margin,cross,analysis_v2/output/E_成功案例熱圖/E1_麻雀.png,,90ccc31c81ea61e0f576d0ea16775704c2b5459700adf52b64cf82bc04eba805
+G1,176,麻雀,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G1.png,,ea4fda26961308f44d470c2754ee1a89483b830b8df66e96f06c91c35aa7a91e
+G1_compare,176,麻雀,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G1_compare.png,,be03b0fa84e30053da3c39b844cce5e035dd3420c5ab8a49e3c076eca03aa2ac
+G1_gray,176,麻雀,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G1_gray.png,,05ec6aa2fa8fc9a9eee7fc0a255773d8a17a2375bd8903056f7aa148487c9d29
+G1_gray_compare,176,麻雀,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G1_gray_compare.png,,f3938a247c912b6da91febef38f494a3d17f7cb65719f65c228c4f1b0dba3064
+F2,43618,黑冠麻鷺,F,cross,analysis_v2/output/F_多類別熱圖/figures/F2.png,figures/F2.png,9bed055ba6e5381e5b3239d9bb1f0729ad1807eff04adc62566a4e66133d36c0
+E2,43618,黑冠麻鷺,pair margin,cross,analysis_v2/output/E_成功案例熱圖/E2_黑冠麻鷺.png,,ca701b020e0ba63d2acb948e6eee58da34ec8298d4c6c9cffed7a27bca771f24
+G2,43618,黑冠麻鷺,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G2.png,,0f9345cd33ea2f4afe4555d0224aa22e77186ad700b5f1841f579b6098426004
+G2_compare,43618,黑冠麻鷺,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G2_compare.png,,c97bdd43b11ae2b6ef5f67f32c18743dd426eb5554837c6d67a1de8894b75487
+G2_gray,43618,黑冠麻鷺,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G2_gray.png,,fe575dfda881d1e30ce6c98665fe9ddf3f91f1e209d07163d5c814d2e44cfeef
+G2_gray_compare,43618,黑冠麻鷺,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G2_gray_compare.png,,8528e1a551c1ca7e204e41ac7244accc06664a111d3a7df33437223a8c142d03
+F3,19481,白腰鵲鴝,F,cross,analysis_v2/output/F_多類別熱圖/figures/F3.png,figures/F3.png,bac40895408a14fea0a17d12b856a54832fa3e8680ef53a267d3feaa6f21d254
+E3,19481,白腰鵲鴝,pair margin,cross,analysis_v2/output/E_成功案例熱圖/E3_白腰鵲鴝.png,,01ca23419c9ee8af15ba457c0e6cf5cc115ec8ace989055eb081ab5ca770d3a2
+G3,19481,白腰鵲鴝,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G3.png,,b7280c7f52ab5c9f75e7d1cc529b3ab5c7e904dd6ce6a33e5b8b0affb354a081
+G3_compare,19481,白腰鵲鴝,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G3_compare.png,,457e66fe95b0f8783b724e2df7f8d100cebfadd79f43f1053a32aa4a231ee1fc
+G3_gray,19481,白腰鵲鴝,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G3_gray.png,,1b7828b453a2f96eef6946807dd28e9e5560d4cadf27a2202792a84b076ac0bd
+G3_gray_compare,19481,白腰鵲鴝,pixel occlusion,cross,analysis_v2/output/G_局部遮擋/figures/G3_gray_compare.png,,f54c12c347e42f2aa967f8b0d5bdebdcadf52dd5a5be16951200eecb0cc3f076
+F4,5544,白尾八哥,F,same + cross,analysis_v2/output/F_多類別熱圖/代表案例/figures/F4.png,figures/F4.png,bd8e1506cffaf4b10ea518c32360ace0997321b6e4d3d2a2c35e85950800d502
+F4_short,5544,白尾八哥,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/F4.png,figures/F4_short.png,0ea01ff01123448b8f42e1bea7ebd6dcd25fbf5eee52fc1e24c50bd90af5a939
+F5,41778,黑冠麻鷺,F,same + cross,analysis_v2/output/F_多類別熱圖/代表案例/figures/F5.png,figures/F5.png,88667b4bb0566688fac0b0a1e25a572ae20f88ac4bc0e285b31590127f18db4d
+F5_short,41778,黑冠麻鷺,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/F5.png,figures/F5_short.png,bd8785ee386ac892ca8e266d1e6083e2785c56d2176cfbcf0b918ae96838fa24
+F6,7396,珠頸斑鳩,F,same + cross,analysis_v2/output/F_多類別熱圖/代表案例/figures/F6.png,figures/F6.png,49941eeda8b982beca5a8e790d5414ebd5e61571db18f0d16989425b322cedf8
+F6_short,7396,珠頸斑鳩,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/F6.png,figures/F6_short.png,7648b5638a8765a2b750350dfd0ca44d61a4dbc7764f10d37ac1e7aaa87fb622
+F7,46163,大冠鷲,F,same + cross,analysis_v2/output/F_多類別熱圖/代表案例/figures/F7.png,figures/F7.png,72022c014a2dfe03bee3fce499ec7230f05c724b44a186abfaa1c5505f6bb572
+F7_short,46163,大冠鷲,F,cross,analysis_v2/output/F_多類別熱圖/簡報精選/figures/F7.png,figures/F7_short.png,c8e7036d8ee11d90b902759008883050ce9f1c78ce9e49055c35a386208631b0
+C1,76,麻雀,Grad-CAM,same + cross,analysis_v2/output/C_熱圖案例/C1_EUPE 改善案例.png,,868425b6407a088965bb31278ef782dff394db6fb2a1296f620c22569ea7789c
+C2,71,麻雀,Grad-CAM,same + cross,analysis_v2/output/C_熱圖案例/C2_EUPE 退步案例.png,,da94186847df6b313ff35c1c0db9477f1c079d009ff13569def2d5e0d0cdbc0d
+C3,17,麻雀,Grad-CAM,same + cross,analysis_v2/output/C_熱圖案例/C3_ResNet 改善案例.png,,85ed99e4ae88fb19f67c9b5ef155e9cd5da88484c7ed44154d5e7e6a575e6118
+C4,94,麻雀,Grad-CAM,same + cross,analysis_v2/output/C_熱圖案例/C4_ResNet 退步案例.png,,dc9dd1d1dfa6ed42f0854ef17fda2920a1a382bbb1b14d68e2605d1ac0713ddc
+T1,42838,黑冠麻鷺,swap,bank 1041,analysis_v2/output/AI_熱圖交接/figures/T1.png,figures/T1.png,1f20b2593f72c3da4fc39468dbecba3540c5e7f51eca30f08e9ac49979a7e41d
+T1,21314,紅嘴黑鵯,swap,bank 1041,analysis_v2/output/AI_熱圖交接/figures/T1.png,figures/T1.png,1f20b2593f72c3da4fc39468dbecba3540c5e7f51eca30f08e9ac49979a7e41d
+T4,12076,白頭翁,F,bank 856,analysis_v2/output/AI_熱圖交接/figures/T4.png,figures/T4.png,c93eac71bb7dff5ff390b9a1cb1dca08ac4fad3fcf6138614e5cbdc2b9258003
+T5,44128,黑冠麻鷺,F,bank 856,analysis_v2/output/AI_熱圖交接/figures/T5.png,figures/T5.png,09c46d0d54216daa50936f75d7e1bab80009c8ce34fb45c0f90f86ca5657a762
+T6,12076,白頭翁,swap,bank 856,analysis_v2/output/AI_熱圖交接/figures/T6.png,figures/T6.png,15df7953c031fa9a435098c2376281999fa729887d9f452e8b8e4606015f057a
+T6,44128,黑冠麻鷺,swap,bank 856,analysis_v2/output/AI_熱圖交接/figures/T6.png,figures/T6.png,15df7953c031fa9a435098c2376281999fa729887d9f452e8b8e4606015f057a

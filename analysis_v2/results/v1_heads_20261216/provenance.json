@@ -1,0 +1,73 @@
+{
+  "status": {
+    "commit": "6be73ab4a5b5e988afdb9e49dc2324379e08f4f4",
+    "uncommitted_changes": true,
+    "config_sha256": "ac769fabd82707eef1c9e78e67b38c2b63bbe7c45f0d1b514916157a576a4773",
+    "protocol_sha256": "5eadb7abaca93bf7de4fbe3c4ed28e9f4993bfb86c8d835285f5ad0d901689d1",
+    "heads": "v1",
+    "started_utc": "2026-12-16T09:24:04.326994+00:00",
+    "completed_stages": [
+      "prepare",
+      "encode",
+      "load_v1_heads",
+      "evaluate"
+    ],
+    "stage": "evaluate",
+    "state": "complete",
+    "finished_utc": "2026-12-16T10:01:31.195635+00:00"
+  },
+  "features": {
+    "signature": "ca201ffa1c5c1e0e217dbd64b8946e41b2f67642a8096d640b40bdfb2974ae95",
+    "offset": 51676,
+    "times": {
+      "original": 127.08900000021094,
+      "same": 140.77799999984563,
+      "cross": 141.0030000001425,
+      "shared": 27.175000000104774,
+      "ai_water": 27.16400000010617,
+      "ai_woodland": 26.776999999885447,
+      "ai_open": 26.883000000118045,
+      "gray": 27.99299999969662,
+      "background_only": 24.828999999910593,
+      "blur_fg_same": 38.815000000351574,
+      "blur_fg_cross": 38.77199999973527,
+      "blur_bg_same": 32.374999999883585,
+      "blur_bg_cross": 32.00099999984377
+    },
+    "counts": {
+      "cpu": 0,
+      "cuda": 230598,
+      "oom": 0
+    },
+    "peak_allocated_mib": 207.044921875
+  },
+  "runtime": {
+    "counts": {
+      "cpu": 0,
+      "cuda": 230598,
+      "oom": 0
+    },
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "peak_allocated_mib": 207.044921875
+  },
+  "ready": {
+    "restored": {
+      "manifest.json": "90ebda7dc5699f729a5aa3ff3541d8c50912b3b6c5102bb345037dbb825c583d",
+      "background_donors.json": "cc2ade9e8a5c73e6c320580330617ac9070461f3a7e1bac170f5a5f6b901b4fa",
+      "masks.npy": "80dd2e136bab8e322ae5a4b8c5de45a03f34c059223601604638c2cffb41cc18",
+      "images.npy": "807ef2a72244a365ed70f26c22e449bfd0e6817cf998af9f48d06243d13f915c",
+      "ai_bank.npy": "2fa48a09e4a18e6e204e8d9cf879eb108d19208ebeed119f842864c98cc4d7fd"
+    },
+    "active_background_pixels": "dde26ee98dcef3118dd7aae0e7c3a2501259719d649eda95868908d4364af846"
+  },
+  "heads_zip_sha256": "66c8c9765c77cd5932ebca5da7465188345f42c8fb60d3e667741ddc5ab3a4a0",
+  "metrics_sha256": "59be19b2bbadb7b44c5a5c098cbfbc28b0d1e06037d6a1d58ddc6b26f7519d06",
+  "reference_sha256": "f6a53902b9058b98693636887b62227d7279f67cb2bee5b8a7741dae5da74c11",
+  "bootstrap": {
+    "seed": 20261201,
+    "unit": "observer_group",
+    "draws": 4000
+  }
+}

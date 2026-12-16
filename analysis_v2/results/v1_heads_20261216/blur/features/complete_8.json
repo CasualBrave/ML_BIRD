@@ -1,0 +1,13 @@
+{
+  "signature": "ca201ffa1c5c1e0e217dbd64b8946e41b2f67642a8096d640b40bdfb2974ae95",
+  "sigma": 8,
+  "rows": 7557,
+  "counts": {
+    "cpu": 0,
+    "cuda": 30228,
+    "oom": 0
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "opencv": "4.11.0",
+  "torch": "2.11.0+cu130"
+}
