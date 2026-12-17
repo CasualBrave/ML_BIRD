@@ -1,0 +1,12 @@
+{
+ "verified": "2026-12-16T20:56:00",
+ "training_id": "3b7b1ea1271c29d4a346212006a93e8c3bccdbbe379d3df856038163f7052fa0",
+ "selection_sha256": "1dc2bc2e0d069f69f59e85ea9bfc589ed5301496b5a5c5cd188292769b109d1d",
+ "files": {
+  "predictions.npz": "6cc89a9e687a3a9be3e7efb966c130c7cb589ac606144473a7c8c02e700462e9",
+  "metrics.csv": "b6d657f40e7c11947d635f9481090a89dfee4bdf278fb963a59661b958e4d3d5",
+  "breakdowns.csv": "c64c4fcf55892a529f6e0232ac463a067bf4b7431846f5a64e194eee8a5f2851",
+  "averages.csv": "0c89cf1ff7f0c04fbcaae124d6b3cb933d69545155c78057e0c1eb89ceb854b9",
+  "summary.json": "d9e61f051b9a20b3fb561a5c2ffb7850dbe9f1f32c97629bac79707d7c3d54b3"
+ }
+}

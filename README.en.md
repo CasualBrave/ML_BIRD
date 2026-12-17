@@ -1,6 +1,38 @@
 # ML_BIRD · Does a bird keep its label when the background changes?
 
-[繁體中文](README.md) · [Experiment tracker](https://github.com/CasualBrave/ML_BIRD/issues) · [Full v1 report in Chinese](history/v1/report.md)
+[繁體中文](README.md) · [V2 report notes (Chinese)](v2/REPORT.md) · [PowerPoint](v2/presentation/ML_BIRD_V2_Final.pptx) · [Slides (PDF)](v2/presentation/ML_BIRD_V2_Final.pdf) · [Script and Q&A (Chinese)](v2/presentation/script.pdf)
+
+We held the bird pixels and their position fixed and changed the background. On 2,802 V2 test pairs, Group DRO raised the share of pairs classified correctly in both scenes from **55.96% to 64.49%** for ResNet-50 and **51.84% to 60.12%** for EUPE ViT-Tiny/16. Accuracy on original photos fell by 2.34 and 4.96 percentage points respectively.
+
+## Which experiment should I use?
+
+| | [V1 release](https://github.com/CasualBrave/ML_BIRD/tree/v1.0) | [V2 presentation](v2/) |
+| --- | --- | --- |
+| Source | Taiwan iNaturalist, medium photos | Same 20 species, original files, snapshot frozen on 16 December 2026 |
+| Input | Full frame at 256 × 256 | Square crop around the bird resized to 512 × 512 |
+| Split unit | Observer and photo credit groups | Observation ID. Photographers may span splits |
+| Foregrounds / test | 51,676 / 7,557 | 28,811 / 2,802 |
+| Linear heads | 30, including ShortcutProbe | 24, including the post-hoc Mixed ERM control |
+| Scores | [V1 metrics](reference/metrics.csv) | [Means](v2/results/summary.csv) · [Per seed](v2/results/by_seed.csv) · [Per species](v2/results/by_species.csv) |
+
+The V2 test photos are a subset of the V1 test photos. Changes in sample composition and preprocessing prevent attributing version differences to resolution alone. The team's [analysis_v2](analysis_v2/README.md) studies V1 heads. The [V2 follow-ups](v2/supplement/) use separate training protocols and are excluded from the presentation tables.
+
+## Replay V2 offline
+
+From the repository root, use Python 3.11. The script verifies the saved feature vectors and 24 linear heads against all 201,744 recorded predictions for Original, Same and Cross. It needs no network access, training or GPU after NumPy is installed.
+
+```sh
+python -m pip install numpy==1.25.2
+python v2/replay.py --full
+```
+
+[Rebuild an example](v2/README.md) · [Experiment tracker](https://github.com/CasualBrave/ML_BIRD/issues)
+
+---
+
+## V1 instructions
+
+All commands below use the V1 inputs, models and protocol. The root `reproduce.py` continues to run V1.
 
 We keep each Taiwanese bird's pixels and position fixed and replace its background with an empty crop from a photo of the same or a different species. Version 1 contains 20 species, 51,676 foreground photos, 1,069 real background crops and nine generated backgrounds. Across 7,557 held-out birds, changing the donor species changed **52.3% of ResNet-50 predictions and 59.9% of EUPE predictions** for the original-image baseline at the primary seed. [Metrics for all 30 fits](reference/metrics.csv)
 

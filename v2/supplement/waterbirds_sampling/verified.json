@@ -1,0 +1,13 @@
+{
+ "files": {
+  "train_wb.py": "c35ea08edb20cbca8cfc149590013232c666146e6a0412b8d63b54d58eebcef5",
+  "evaluate_wb.py": "8b5ffe0be599adcf9434a0f50bbaa82c8c866492b5bd3b2e104ca0eb54ac34e9",
+  "plan.json": "bf4c8f4988bf091e07ba8e46d7e301d32ecde59b20d89dfe52ba5e0bf962ad9b",
+  "selection.json": "483feaf8d947fff006243ebe741000f17510a9437390ff23cc6cd0ef82476f34",
+  "case.json": "ccf2dc4c9a93fa34eb47537be6f0cfc258111b129cb84c2be3655053575206b3",
+  "predictions.npz": "6f5c91314fa3ed74c1804d827afed069b46afdc864bfe9ff35b546ab287c4a63",
+  "metrics.json": "9059c38bfcec4f4694f185848ce7cad65f85c1a264e57ec3d8c4ca0100cd38f7"
+ },
+ "old_ERM_DFR_AllOnce_verified": true,
+ "matched_batches": true
+}

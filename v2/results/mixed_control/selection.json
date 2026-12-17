@@ -1,0 +1,90 @@
+{
+ "heads": [
+  {
+   "model": "eupe_vitt16",
+   "seed": 20261201,
+   "method": "MixedERM",
+   "sha256": "8b6b8e112ff2b4f574d0ff1eaf2bece4217be74dfa17f60774b6fae1d539137a",
+   "selected": {
+    "epoch": 12,
+    "score": 0.5813598240415255,
+    "macro": 0.753628741701444,
+    "worst": 0.40909090638160706,
+    "loss": 0.7439835965633392
+   },
+   "train_seconds": 27.26467400000547
+  },
+  {
+   "model": "eupe_vitt16",
+   "seed": 20261202,
+   "method": "MixedERM",
+   "sha256": "4676f7e4700989b159d2c8c87f6cef6d521f2fef47f277930e627fd3441b1440",
+   "selected": {
+    "epoch": 14,
+    "score": 0.5934385724365712,
+    "macro": 0.7550589576363563,
+    "worst": 0.4318181872367859,
+    "loss": 0.7322420080502828
+   },
+   "train_seconds": 15.598830900009489
+  },
+  {
+   "model": "eupe_vitt16",
+   "seed": 20261203,
+   "method": "MixedERM",
+   "sha256": "2ac9f0c14c041286d3d93a3e65f1bbc46c65f6ffbd0ba48aa50d450fda773fc3",
+   "selected": {
+    "epoch": 13,
+    "score": 0.5819310707350571,
+    "macro": 0.7547712350885073,
+    "worst": 0.40909090638160706,
+    "loss": 0.7382693390051523
+   },
+   "train_seconds": 7.391342100017937
+  },
+  {
+   "model": "resnet50",
+   "seed": 20261201,
+   "method": "MixedERM",
+   "sha256": "0de1aff44204d8764b6b83191d8c130d9f25c6944f6507a4185a4df1e83bf5bf",
+   "selected": {
+    "epoch": 9,
+    "score": 0.6316166428228219,
+    "macro": 0.773037206629912,
+    "worst": 0.4901960790157318,
+    "loss": 0.7504697442054749
+   },
+   "train_seconds": 11.74506429999019
+  },
+  {
+   "model": "resnet50",
+   "seed": 20261202,
+   "method": "MixedERM",
+   "sha256": "94e713e3ab90663937c6500be3c198aebef1580182e80fc86cf1308336a2a8d6",
+   "selected": {
+    "epoch": 12,
+    "score": 0.6328199940423171,
+    "macro": 0.7754439090689024,
+    "worst": 0.4901960790157318,
+    "loss": 0.7644567489624023
+   },
+   "train_seconds": 11.132390000013402
+  },
+  {
+   "model": "resnet50",
+   "seed": 20261203,
+   "method": "MixedERM",
+   "sha256": "fb2838a0c86b54b6aa64cd64ba9f99a270abd560a61e6953b84b05d59e3f5a5a",
+   "selected": {
+    "epoch": 13,
+    "score": 0.6518464629848798,
+    "macro": 0.7742811332146327,
+    "worst": 0.529411792755127,
+    "loss": 0.7504445513089498
+   },
+   "train_seconds": 10.548024499992607
+  }
+ ],
+ "selection": "maximize 0.5 * (mean + minimum of 60 Validation group accuracies), break ties by lower validation cross-entropy",
+ "test_used_for_selection": false
+}

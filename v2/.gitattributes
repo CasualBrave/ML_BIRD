@@ -1,0 +1,4 @@
+*.npz binary
+*.pptx binary
+*.pdf binary
+results/main/*.csv -text whitespace=trailing-space,cr-at-eol

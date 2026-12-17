@@ -1,0 +1,67 @@
+{
+ "training_id": "3b7b1ea1271c29d4a346212006a93e8c3bccdbbe379d3df856038163f7052fa0",
+ "created": "2026-12-16T20:52:40",
+ "version": "v2-512-a",
+ "manifest_sha256": "b75fc051bc289c835ad41006ff95146c6473938ec035e6e4ab0f6268eca105bc",
+ "signature": "e5f1fac99d8747deb041da895f70d1428dbbc2a49456a24f1bf2854d8a11e252",
+ "models": [
+  "eupe_vitt16",
+  "resnet50"
+ ],
+ "methods": [
+  "ERM",
+  "GroupDRO",
+  "DFR"
+ ],
+ "seeds": [
+  20261201,
+  20261202,
+  20261203
+ ],
+ "views": [
+  "original",
+  "same",
+  "cross"
+ ],
+ "split": {
+  "probe": 2747,
+  "test": 2802,
+  "validation": 1729,
+  "train": 21533
+ },
+ "split_rule": "observation, not photographer",
+ "params": {
+  "views": [
+   "original",
+   "same",
+   "cross"
+  ],
+  "epochs": 15,
+  "batch_size": 256,
+  "optimizer": "AdamW",
+  "lr": 0.0015,
+  "weight_decay": 0.01,
+  "mixed_view_weights": [
+   0.5,
+   0.4,
+   0.1
+  ],
+  "per_group_in_batch": 4,
+  "dro_step": 0.01,
+  "dfr_repetitions": 3,
+  "dfr_l1": [
+   0.0001,
+   0.001
+  ],
+  "dfr_lr": 0.045,
+  "dfr_lr_decay": 0.08
+ },
+ "input_size": 512,
+ "selection": "maximize 0.5 * (mean + minimum of 60 Validation group accuracies), break ties by lower validation cross-entropy",
+ "mitigation": "highest mean validation score over seeds among GroupDRO and DFR per encoder",
+ "dfr_per_group": 58,
+ "views_per_dfr_sample": 3480,
+ "torch": "2.11.0+cpu",
+ "trainer": "e4ce9b973743d80bfbeba7728248139103e1ace774242575fb8fd64cef671227",
+ "runner": "7250a1fd666f38bb6f835e68995316239017531b594e4b14aa443b3c962ebcb9"
+}

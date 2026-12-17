@@ -1,0 +1,17 @@
+{
+ "verified": "2026-12-16T20:29:17",
+ "signature": "e5f1fac99d8747deb041da895f70d1428dbbc2a49456a24f1bf2854d8a11e252",
+ "vectors": 206490,
+ "views": [
+  "original",
+  "same",
+  "cross",
+  "gray",
+  "blur_bg_same",
+  "blur_bg_cross",
+  "background_only",
+  "blur_fg_same",
+  "blur_fg_cross"
+ ],
+ "training": false
+}

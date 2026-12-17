@@ -1,0 +1,68 @@
+{
+ "source_id": "3b7b1ea1271c29d4a346212006a93e8c3bccdbbe379d3df856038163f7052fa0",
+ "trainer_sha": "a30baa23121872d4835f7aff2059cb5afcaaa6ebeecb68ec31145d177f47e407",
+ "params_reference": {
+  "views": [
+   "original",
+   "same",
+   "cross"
+  ],
+  "epochs": 15,
+  "batch_size": 256,
+  "optimizer": "AdamW",
+  "lr": 0.0015,
+  "weight_decay": 0.01,
+  "mixed_view_weights": [
+   0.5,
+   0.4,
+   0.1
+  ],
+  "per_group_in_batch": 4,
+  "dro_step": 0.01,
+  "dfr_repetitions": 3,
+  "dfr_l1": [
+   0.0001,
+   0.001
+  ],
+  "dfr_lr": 0.045,
+  "dfr_lr_decay": 0.08
+ },
+ "views": [
+  "original",
+  "same",
+  "cross"
+ ],
+ "models": [
+  "eupe_vitt16",
+  "resnet50"
+ ],
+ "methods": [
+  "Mixed111",
+  "DRO111",
+  "JointLoss",
+  "AllOnce"
+ ],
+ "seeds": [
+  20261201,
+  20261202,
+  20261203
+ ],
+ "counts": {
+  "probe": 2747,
+  "test": 2802,
+  "validation": 1729,
+  "train": 21533
+ },
+ "torch": "2.11.0+cpu",
+ "manifest_sha": "b75fc051bc289c835ad41006ff95146c6473938ec035e6e4ab0f6268eca105bc",
+ "selection": "maximize 0.5 * (mean + minimum of 60 Validation group accuracies), break ties by lower validation cross-entropy",
+ "supplementary": true,
+ "grouped": "For each seed, use GroupDRO reference RNG and identical 60x4 draws, head initialisation and 90 steps per epoch. Each group loss is the mean over four samples. Use empirical train species frequencies within each view.",
+ "Mixed111": "Original, Same, Cross each contribute one third to CE, with stratified replacement as in the reference.",
+ "DRO111": "Initial group weights proportional to observed species frequencies times 1/3 for each view, then reference GroupDRO exponential updates before every step.",
+ "JointLoss": "One linear head. On a single minibatch compute (original CE + Mixed111 CE + DRO111 CE)/3. DRO weights updated on losses from this same head; stop gradient through the weights. Uses no previously trained heads.",
+ "AllOnce": "No replacement. For 21533 training observations, each Original, Same and Cross image contributes once to the equally weighted per-batch loss per epoch. 90 steps of 239 or 240 paired triplets, 64599 views/epoch instead of 21600. Not the matched-batch ablation.",
+ "blend": "Supplemental only. Use ERM, Mixed111, DRO111. Repeat original_retention primary validation rule exactly. One weight triple per encoder shared across seeds on 5 percent grid. Mean Original loss vs ERM <=0.5 pp and per seed <=1 pp. Mean Same at least ERM. Maximise Cross, then Original, then Same, then fewer nonzero coefficients.",
+ "blend_ref": "b65422d8fd5db37b9e53654d00ca00f039ac39fc1b6b5f63ca15fd9028983bc7",
+ "test_for_selection": false
+}

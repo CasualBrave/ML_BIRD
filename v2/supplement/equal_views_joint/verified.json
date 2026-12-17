@@ -1,0 +1,14 @@
+{
+ "reference_and_old_blend_reproduced": true,
+ "new_trained_heads": 24,
+ "new_merged_heads": 6,
+ "files": {
+  "train_equal.py": "a30baa23121872d4835f7aff2059cb5afcaaa6ebeecb68ec31145d177f47e407",
+  "score_equal.py": "fc7016c414dac9fe402637c099eaa2350f49605f96f88b219e5089a804443801",
+  "plan.json": "f4196a315b39d4f80be45b69dd5ad12f46c6db54c3dbbc40b7763336534e3e93",
+  "selection.json": "25f813836bdb883b878b439d83c115aaa680f7e34a4b62c6de8b7aae789db7fc",
+  "blend_selection.json": "7cff705eb62b558fe7794f02e1019888aa64b6d1d6b3542cc71c0df4dcf6885c",
+  "predictions.npz": "5f7c82e39f4d0d84fea9f1205930d373c486ee60cd82ba4a0293f3e29f889afe",
+  "test.json": "689b0f49e58c012f541412a5aacb65964dbe977674165e90e205481d273abead"
+ }
+}

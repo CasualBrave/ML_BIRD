@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2 鳥照｜遮罩複查</title><style>
+*{box-sizing:border-box}body{font:16px/1.62 "Segoe UI","Microsoft JhengHei",sans-serif;background:#f6f7f2;color:#142f2b;margin:0 auto;padding:24px;max-width:1250px}h1{font-size:30px;margin:6px 0}h2{font-size:20px;margin:12px 0 5px}header,nav,.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}header{border-bottom:2px solid #16493e;padding-bottom:8px}small,footer{color:#48665b}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}article{background:white;border:1px solid #d8e3de;border-radius:14px;padding:14px}strong{font-size:26px;color:#116455;display:block;font-variant-numeric:tabular-nums}select,button{font:inherit;background:white;border:1px solid #9bb5ac;border-radius:8px;padding:6px 12px;color:#163f37}button{cursor:pointer}button:hover{background:#e1ece5}button:disabled{opacity:.45}nav{background:#e7eee7;padding:12px;border-radius:10px}figure{margin:0}figcaption{padding:0 0 6px;font-weight:600}img{display:block;width:100%;aspect-ratio:1;border-radius:8px}a{color:#12665d;text-underline-offset:4px}#cut{position:relative;isolation:isolate;background:#000;border-radius:8px}#matte{position:absolute;inset:0;mix-blend-mode:multiply}#note{background:#fff4d9;padding:9px 14px;border-radius:8px}footer{border-top:1px solid #d8e3de;padding-top:12px;font-size:14px} @media(max-width:720px){.photos{grid-template-columns:1fr}body{padding:12px}.stats{gap:6px}.stats article{font-size:13px;padding:8px}.stats strong{font-size:19px}}
+</style>
+<header><h1>鳥身被擋住，遮罩還能用嗎？</h1><small>ML BIRD　/　V2　·　__TIME__</small></header>
+<section class="stats"><article>彩圖試訓候選<strong>__N__</strong>含右邊兩類</article><article>遮罩已過自動初審<strong>__M__</strong>尚待正式驗收</article><article>僅用彩圖試訓<strong>__R__</strong>下方逐張比對</article></section>
+<nav><div><select aria-label="遮罩類別" id="kind"><option value="">全部原因</option></select> <select aria-label="鳥種" id="sp"><option value="">所有鳥種</option></select></div><div><button id="prev">← 上一張</button>　<span id="idx"></span>　<button id="next">下一張 →</button></div></nav>
+<div class="row"><h2 id="title"></h2><span id="meta"></span></div>
+<section class="photos"><figure><figcaption>① 分類器看到的 512 × 512 彩圖</figcaption><a id="openA" target="_blank"><img id="photo" alt="分類彩圖"></a></figure><figure><figcaption>② HQ 遮罩，白色區域會保留</figcaption><a id="openM" target="_blank"><img id="mask" alt="鳥身遮罩"></a></figure><figure><figcaption>③ 去背預覽，檢查喙、腳和尾羽</figcaption><div id="cut"><img id="copy" alt="鳥身"><img id="matte" alt=""></div></figure></section>
+<p id="note"></p><footer>目前只列入彩圖試訓。複查時，先看遮擋處有沒有誤把樹枝算進鳥身，再看鳥嘴與尾羽是否漏掉。IoU 表示兩份遮罩在裁切後的重合程度，即使分數很高，兩個模型仍可能漏掉相同的部位。此頁只供檢視，不會更動分組或審查結果。可用鍵盤左右鍵換圖。</footer>
+<script>
+const rows=__ROWS__;
+const by=id=>document.getElementById(id), kind=by('kind'),sp=by('sp');
+const labels={stable_parts:'主要區塊一致',inspect_parts:'區塊需要複查',inspect_edge:'邊緣可能遺漏',file_review:'檔案待核對'};
+for(const [k,v] of Object.entries(labels)){let n=rows.filter(r=>r[2]===k).length;if(n)kind.add(new Option(v+'（'+n+'）',k))}
+for(const name of Array.from(new Set(rows.map(r=>r[1]))).sort((a,b)=>a.localeCompare(b,'zh-Hant')))sp.add(new Option(name,name));
+let selected=[],i=0;
+function update(){selected=rows.filter(r=>(!kind.value||r[2]===kind.value)&&(!sp.value||r[1]===sp.value));i=0;display()}
+function display(){
+ const n=selected.length;by('idx').textContent=(n?i+1:0)+' / '+n;by('prev').disabled=by('next').disabled=!n;
+ document.querySelector('.photos').hidden=!n;document.querySelector('.photos').style.display=n?'grid':'none';
+ if(!n){by('title').textContent='這個組合沒有照片';by('meta').textContent=by('note').textContent='';return}
+ const [id,name,tag,iou,a,b]=selected[i];const path=folder=>'../../../'+folder+'/'+String(id%1000).padStart(3,'0')+'/'+id+'.png';
+ by('title').textContent=name+'　#'+id+'　·　'+labels[tag];
+ by('meta').textContent=iou==null?'待核對':'Tiny / HQ 主要區塊 '+a+' / '+b+'　·　IoU '+(100*iou).toFixed(1)+'%';
+ by('openA').href=by('copy').src=by('photo').src=path('crops512');
+ by('openM').href=by('matte').src=by('mask').src=path('masks512');
+ by('note').textContent=({stable_parts:'兩個模型都保留相近的區塊。若遮擋物剛好穿過鳥身，中間的空隙可能是正確的。',inspect_parts:'請確認分離的小塊屬於鳥身，特別留意枝葉、其他鳥和陰影。',inspect_edge:'遮罩可能沒有包含鳥身末端。請比對彩圖和去背結果。',file_review:'遮罩檔案無法判讀。'})[tag]
+}
+function move(d){if(selected.length){i=(i+d+selected.length)%selected.length;display()}}
+by('prev').onclick=()=>move(-1);by('next').onclick=()=>move(1);kind.onchange=sp.onchange=update;
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key)){move(e.key==='ArrowLeft'?-1:1);e.preventDefault()}});
+update();
+</script></html>

@@ -1,0 +1,49 @@
+{
+ "source": "3b7b1ea1271c29d4a346212006a93e8c3bccdbbe379d3df856038163f7052fa0",
+ "trainer_sha": "c35ea08edb20cbca8cfc149590013232c666146e6a0412b8d63b54d58eebcef5",
+ "views": [
+  "original",
+  "same",
+  "cross"
+ ],
+ "models": [
+  "resnet50",
+  "eupe_vitt16"
+ ],
+ "methods": [
+  "FixedGroups",
+  "GroupDRO"
+ ],
+ "seeds": [
+  20261201,
+  20261202,
+  20261203
+ ],
+ "counts": {
+  "probe": 2747,
+  "test": 2802,
+  "validation": 1729,
+  "train": 21533
+ },
+ "torch": "2.11.0+cpu",
+ "manifest_sha": "b75fc051bc289c835ad41006ff95146c6473938ec035e6e4ab0f6268eca105bc",
+ "selection": "maximize 0.5 * (mean + minimum of 60 Validation group accuracies), break ties by lower validation cross-entropy",
+ "test_for_selection": false,
+ "supplementary": true,
+ "references": [
+  "https://github.com/kohpangwei/group_DRO#waterbirds",
+  "https://github.com/kohpangwei/group_DRO/blob/master/data/dro_dataset.py#L41-L65",
+  "https://github.com/kohpangwei/group_DRO/blob/master/loss.py#L54-L63"
+ ],
+ "sampling": "torch WeightedRandomSampler on 64599 view/photo pairs, weight N / group count, replacement=True, num_samples=N, independent seeded generator shared across both heads. Batch 128, keep last. 60 species-view groups.",
+ "group_update": "q starts uniform over 60 groups and persists across epochs. Multiply by exp(0.01 * group mean loss) then normalize. Missing groups have zero batch loss. No generalization adjustment or loss normalization.",
+ "FixedGroups": "same features, initial classifier, samples, group means, optimizer and selection rule. q stays 1/60 for this paired ablation. Not a per-example ERM.",
+ "adaptation": "V2 frozen 512 features, 20 species, 3 views and cached train-original standardization. Retain V2 AdamW and 15 epochs, not end-to-end Waterbirds.",
+ "epochs": 15,
+ "optimizer": "AdamW",
+ "lr": 0.0015,
+ "weight_decay": 0.01,
+ "eta": 0.01,
+ "batch": 128,
+ "draws": 64599
+}

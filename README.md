@@ -1,6 +1,42 @@
 # ML_BIRD · 同一隻鳥換了背景，模型還認得牠嗎？
 
-[English](README.en.md) · [實驗進度與討論](https://github.com/CasualBrave/ML_BIRD/issues) · [第一版完整報告](history/v1/report.md)
+[English](README.en.md) · [V2 研究整理](v2/REPORT.md) · [正式 PPT](v2/presentation/ML_BIRD_V2_Final.pptx) · [簡報 PDF](v2/presentation/ML_BIRD_V2_Final.pdf) · [中文講稿與答辯](v2/presentation/script.pdf)
+
+固定鳥的像素與位置，換掉背景，模型還能兩次都認對嗎？在 V2 的 2,802 組測試中，Group DRO 讓 ResNet-50 的兩張都答對率從 **55.96% 升到 64.49%**，EUPE ViT-Tiny/16 從 **51.84% 升到 60.12%**。兩個模型的原圖準確率分別下降 2.34 和 4.96 個百分點。
+
+![黑冠麻鷺的原圖、同種背景、異種背景與兩張熱圖](v2/case/compare.png)
+
+從左到右依序是原圖、同種來源背景、異種來源背景、Baseline 熱圖、Group DRO 熱圖。黑冠麻鷺在水面上的例子取自第 11 頁。[攝影與授權](v2/case/credit.json) · 郭振耘、同學凃以恒、梁士明，iNaturalist，CC BY-NC 4.0，已裁切、合成並疊加熱圖。
+
+## 先選版本
+
+| | [V1 初版](history/v1/report.md) | [V2 課堂報告版](v2/README.md) |
+| --- | --- | --- |
+| 來源 | 台灣 iNaturalist，medium，20 種 | 同一批鳥種，改抓 original，使用 2026-12-16 固定清單 |
+| 輸入 | 全幅縮放到 256 × 256 | 依鳥身位置裁正方形，再等比縮放到 512 × 512 |
+| 分組 | 依觀察者與攝影署名分組 | 依觀察紀錄分組，同一攝影者可能跨組 |
+| 前景總數 / 測試數 | 51,676 / 7,557 | 28,811 / 2,802 |
+| 分類器 | 兩個骨幹 × 五種方法 × 三個種子 | 兩個骨幹 × 四種方法 × 三個種子，含補做的 Mixed ERM |
+| 結果 | [原始指標](reference/metrics.csv) · [v1.0](https://github.com/CasualBrave/ML_BIRD/tree/v1.0) | [三次平均](v2/results/summary.csv) · [按鳥種查 F1](v2/results/by_species.csv) · [補充實驗](v2/supplement/README.md) |
+
+V2 測試照片來自 V1 測試集的子集。兩版的照片、切分規則與前處理都變了，請在同一版內比較方法。[組員的 analysis_v2](analysis_v2/README.md) 是用 V1 分類器做的延伸分析。簡報上的 512 像素實驗請看 [v2/](v2/)。
+
+## 離線核對 V2
+
+在儲存庫根目錄使用 Python 3.11 和 NumPy。下列指令會用打包的特徵和 24 個分類器重算測試預測，無須下載照片、使用 GPU 或重新訓練。
+
+```sh
+python -m pip install numpy==1.25.2
+python v2/replay.py --full
+```
+
+[資料來源與版本差別](v2/REPORT.md) · [重建一張換景圖](v2/README.md) · [實驗與討論](https://github.com/CasualBrave/ML_BIRD/issues)
+
+---
+
+## V1 原始操作說明
+
+以下指令、設定、資料量與分類器均屬於 V1。根目錄的 `reproduce.py` 仍執行 V1。
 
 我們固定同一隻台灣鳥的像素和位置，分別貼到同種鳥、其他鳥種照片裁出的空背景，再看 ResNet-50 和 EUPE 會不會改答案。第一版有 20 種鳥、51,676 張前景照、1,069 塊實拍背景和 9 張生成背景。測試的 7,557 張鳥照裡，光從同種換到異種來源背景，第一個種子的原圖基準就有 **52.3%（ResNet）和 59.9%（EUPE）** 改了答案。[30 組成績](reference/metrics.csv)
 
