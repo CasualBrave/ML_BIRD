@@ -1,0 +1,55 @@
+{
+  "script_sha256": "8bce771fc4adf0cd07fd483802dd040d8ff40e9ae8bd63ad7d77e488d2e2d1ee",
+  "sampling": "First test row, in manifest order, for each species",
+  "test_row_positions": [
+    0,
+    9,
+    1,
+    4,
+    32,
+    8,
+    15,
+    18,
+    83,
+    56,
+    30,
+    76,
+    12,
+    26,
+    17,
+    13,
+    48,
+    60,
+    5,
+    34
+  ],
+  "species": 20,
+  "backgrounds_per_photo": 2,
+  "interventions": 9,
+  "rgb_composites": 360,
+  "foreground_pixel_checks": 7592490,
+  "changed_foreground_pixels": 0,
+  "max_train_centroid_difference": 4.27583267839136e-7,
+  "max_abs_luma_error_8bit": {
+    "rot_control": 0.49500000000000455,
+    "rot_plus120": 0.4919999999999902,
+    "rot_minus120": 0.49200000000001864,
+    "tint_true": 0.47199999999999953,
+    "tint_other": 0.48400000000000176
+  },
+  "max_abs_RGB_error_vs_real_valued_reference": {
+    "rot_control": 0.5000120946380378,
+    "rot_plus120": 0.5000030596911529,
+    "rot_minus120": 0.5000149632254534,
+    "tint_true": 0.5000124524434568,
+    "tint_other": 0.5000186076444777
+  },
+  "channel_zero_and_remaining_intact": true,
+  "mean_luma_decrease_R_G_B_over_visible_pixels": [
+    39.04012351581339,
+    80.35446546174867,
+    13.435828000186682
+  ],
+  "local_visible_RGB_histograms_identical": true,
+  "fraction_visible_pixels_that_changed_on_shuffling": 0.9282926525722998
+}

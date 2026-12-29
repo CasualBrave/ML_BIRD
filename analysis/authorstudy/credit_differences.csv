@@ -1,0 +1,17 @@
+difference,model,method,original_pp,same_pp,cross_pp,both_pp,flip_pp
+unseen_minus_seen_all,resnet50,ERM,1.019175,4.575306,3.141954,6.289980,-6.731361
+unseen_minus_seen_all,resnet50,MixedERM,-0.113999,2.874144,3.147104,4.130272,-4.366119
+unseen_minus_seen_all,resnet50,GroupDRO,0.736304,3.153661,4.994150,5.522838,-6.056829
+unseen_minus_seen_all,resnet50,DFR,0.814776,5.114316,5.147329,5.949055,-4.784161
+unseen_minus_seen_all,eupe_vitt16,ERM,1.488085,3.341481,3.049261,4.741393,-5.803439
+unseen_minus_seen_all,eupe_vitt16,MixedERM,1.325353,3.765733,4.277667,5.993877,-7.695115
+unseen_minus_seen_all,eupe_vitt16,GroupDRO,2.022831,5.700567,5.017809,5.885103,-4.857273
+unseen_minus_seen_all,eupe_vitt16,DFR,4.078344,3.638450,6.550217,5.898879,-5.457692
+unseen_minus_seen_without_top_two,resnet50,ERM,0.139733,1.705710,0.740786,2.440472,-2.900743
+unseen_minus_seen_without_top_two,resnet50,MixedERM,-0.658856,0.101210,-0.542821,-0.366014,0.252784
+unseen_minus_seen_without_top_two,resnet50,GroupDRO,-0.860340,0.635223,2.108045,1.667887,-1.775067
+unseen_minus_seen_without_top_two,resnet50,DFR,-0.180037,2.382950,2.855910,2.899140,-1.634137
+unseen_minus_seen_without_top_two,eupe_vitt16,ERM,0.412724,-0.312565,0.156782,1.691965,-3.310459
+unseen_minus_seen_without_top_two,eupe_vitt16,MixedERM,0.030139,0.314668,0.385839,1.755487,-3.990497
+unseen_minus_seen_without_top_two,eupe_vitt16,GroupDRO,0.088957,1.615394,0.870687,0.688834,-0.051033
+unseen_minus_seen_without_top_two,eupe_vitt16,DFR,2.050315,-0.018165,3.442396,2.575826,-2.663438

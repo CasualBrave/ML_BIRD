@@ -1,0 +1,5 @@
+model,method,pairs,errors,donor_hits,all_pct,among_errors_pct
+resnet50,ERM,8406,3049,404,4.8060909,13.250246
+resnet50,GroupDRO,8406,2223,189,2.248394,8.5020243
+eupe_vitt16,ERM,8406,3358,410,4.8774685,12.2096486
+eupe_vitt16,GroupDRO,8406,2586,167,1.9866762,6.45785

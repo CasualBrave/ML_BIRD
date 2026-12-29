@@ -1,0 +1,11 @@
+{
+  "train_median_uv": 5.720691555969448,
+  "n_near": 1457,
+  "n_far": 1345,
+  "n_credits": 341,
+  "n_cross_crops": 350,
+  "draws": 10000,
+  "seed": 20261229,
+  "numpy": "1.25.2",
+  "new_decisions": 1210464
+}

@@ -1,0 +1,28 @@
+{
+  "train_crops": 339,
+  "test_crops": 350,
+  "species": 20,
+  "test_correct": 30,
+  "macro_accuracy_pct": 8.576389,
+  "micro_accuracy_pct": 8.571429,
+  "uniform_guess_pct": 5.0,
+  "min_pair_distance": 0.41841151501937013,
+  "max_pair_distance": 24.603285671532078,
+  "median_pair_distance": 5.720691555977853,
+  "median_own_train_distance": 10.191252461881648,
+  "median_nearest_prototype_distance": 1.0855212735645359,
+  "seed": 20261229,
+  "n_resamples": 10000,
+  "numpy": "1.25.2",
+  "fixed_train_bootstrap_macro_ci95_pct": [
+    6.25,
+    11.076389
+  ],
+  "refit_bootstrap_macro_range95_pct": [
+    3.888889,
+    10.304534
+  ],
+  "median_bootstrap_prototype_shift": 2.8726954604323294,
+  "permutation_one_sided_p": 0.0017998200179982,
+  "permutation_expected_macro_pct": 5.004299019607843
+}
